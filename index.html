@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clinick Booking System</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+
+<body class="bg-[#0A1633] text-white">
+
+    <!-- Header -->
+    <header class="bg-[#201d57] text-white border-b border-gray-700 fixed w-full top-0 left-0 z-50">
+        <div class="max-w-[1200px] mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="#home" class="text-2xl font-bold">MyLogo</a>
+
+            <!-- Navbar -->
+            <nav id="navbar" class="hidden md:flex space-x-8">
+                <a href="#home" class="relative group nav-home">Bosh sahifa
+                    <span
+                        class="absolute left-0 -bottom-1 w-0 h-[2px] bg-blue-400 transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="https://t.me/Clinic_servis_BOT" class="relative group nav-about">Biz haqimizda
+                    <span
+                        class="absolute left-0 -bottom-1 w-0 h-[2px] bg-blue-400 transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="#services" class="relative group nav-services">Xizmatlar
+                    <span
+                        class="absolute left-0 -bottom-1 w-0 h-[2px] bg-blue-400 transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="./index.html" class="relative group nav-contact">Aloqa
+                    <span
+                        class="absolute left-0 -bottom-1 w-0 h-[2px] bg-blue-400 transition-all duration-300 group-hover:w-full"></span>
+                </a>
+            </nav>
+
+            <!-- Language Select -->
+            <select id="langSelect"
+                class="ml-4 px-3 py-2 rounded-md bg-[#131E3A] border border-gray-500 text-sm text-white focus:outline-none">
+                <option value="uz" selected>🇺🇿 UZB</option>
+                <option value="ru">🇷🇺 RUS</option>
+                <option value="kr">🇰🇷 KOR</option>
+            </select>
+        </div>
+    </header>
+
+    <!-- Main -->
+    <main id="home"
+        class="container mx-auto px-4 flex flex-col md:flex-row items-center justify-center min-h-[100vh] md:space-x-12 lg:space-x-24 pt-32 pb-10">
+
+        <!-- Image -->
+        <div class="relative w-full md:w-1/2 flex justify-center mb-10 md:mb-0">
+            <img src="https://images.pexels.com/photos/4033148/pexels-photo-4033148.jpeg" alt="Doctor"
+                class="relative z-10 w-64 h-80 md:w-72 md:h-96 lg:w-[400px] lg:h-[500px] rounded-full object-cover border-4 border-red-primary shadow-lg shadow-red-primary/50">
+        </div>
+
+        <!-- Text -->
+        <div class="w-full md:w-1/2 text-center md:text-left">
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight">
+                <span id="title">Salom, bu Clinick Booking System</span>
+            </h1>
+            <p class="mt-6 text-gray-400 max-w-lg mx-auto md:mx-0" id="desc">
+                Clinick booking system — bu klinikalarda bemorlarni shifokorga onlayn yozish, shifokor jadvalini
+                boshqarish va
+                qabul jarayonini avtomatlashtirish uchun mo‘ljallangan tizim.
+            </p>
+        </div>
+    </main>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-[#131E3A]">
+        <div class="max-w-5xl mx-auto px-6 text-center md:text-left">
+            <h2 class="text-3xl font-bold mb-6 section-about">Biz haqimizda</h2>
+            <p class="text-gray-300 section-about-desc">
+                Bizning klinik tizimimiz sog‘liqni saqlash muassasalari uchun zamonaviy echimdir. U orqali shifokorlar
+                jadvalini
+                oson boshqarish va bemorlar uchun qulay onlayn yozuvni ta’minlash mumkin.
+            </p>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20">
+        <div class="max-w-6xl mx-auto px-6 text-center">
+            <h2 class="text-3xl font-bold mb-12 section-services">Xizmatlarimiz</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-[#201d57] p-6 rounded-lg shadow-lg">
+                    <h3 class="text-xl font-semibold mb-4 service1">Onlayn yozilish</h3>
+                    <p class="text-gray-400 service1-desc">Bemorlar shifokorga internet orqali navbatga yozilishlari
+                        mumkin.</p>
+                </div>
+                <div class="bg-[#201d57] p-6 rounded-lg shadow-lg">
+                    <h3 class="text-xl font-semibold mb-4 service2">Jadval boshqaruvi</h3>
+                    <p class="text-gray-400 service2-desc">Shifokorlar ish vaqtini va qabul jadvalini boshqarish
+                        imkoniyatiga ega.</p>
+                </div>
+                <div class="bg-[#201d57] p-6 rounded-lg shadow-lg">
+                    <h3 class="text-xl font-semibold mb-4 service3">Avtomatlashtirilgan qabul</h3>
+                    <p class="text-gray-400 service3-desc">Qabul jarayoni tezlashadi va hujjatlar elektron shaklda
+                        yuritiladi.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-[#131E3A]">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h2 class="text-3xl font-bold mb-6 section-contact">Aloqa</h2>
+            <p class="text-gray-400 mb-6 section-contact-desc">Savollar uchun biz bilan bog‘laning:</p>
+            <a href="mailto:info@clinick.uz"
+                class="px-6 py-3 bg-blue-500 rounded-lg hover:bg-blue-600 transition">info@clinick.uz</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#201d57] text-center py-6 border-t border-gray-700">
+        <p class="text-gray-400">&copy; 2025 Clinick Booking System. All rights reserved.</p>
+        <p class="text-gray-500 mt-2">Made with ❤️ in Uzbekistan</p>
+    </footer>
+
+    <!-- Language Script -->
+    <script>
+        const langSelect = document.getElementById("langSelect");
+        const title = document.getElementById("title");
+        const desc = document.getElementById("desc");
+
+        const navHome = document.querySelector(".nav-home");
+        const navAbout = document.querySelector(".nav-about");
+        const navServices = document.querySelector(".nav-services");
+        const navContact = document.querySelector(".nav-contact");
+
+        const sectionAbout = document.querySelector(".section-about");
+        const sectionAboutDesc = document.querySelector(".section-about-desc");
+        const sectionServices = document.querySelector(".section-services");
+
+        const service1 = document.querySelector(".service1");
+        const service1Desc = document.querySelector(".service1-desc");
+        const service2 = document.querySelector(".service2");
+        const service2Desc = document.querySelector(".service2-desc");
+        const service3 = document.querySelector(".service3");
+        const service3Desc = document.querySelector(".service3-desc");
+
+        const sectionContact = document.querySelector(".section-contact");
+        const sectionContactDesc = document.querySelector(".section-contact-desc");
+
+        const texts = {
+            uz: {
+                title: "Salom, bu Clinick Booking System",
+                desc: "Clinick booking system — bu klinikalarda bemorlarni shifokorga onlayn yozish, shifokor jadvalini boshqarish va qabul jarayonini avtomatlashtirish uchun mo‘ljallangan tizim.",
+                nav: ["Bosh sahifa", "Biz haqimizda", "Xizmatlar", "Aloqa"],
+                about: "Biz haqimizda",
+                aboutDesc: "Bizning klinik tizimimiz sog‘liqni saqlash muassasalari uchun zamonaviy echimdir...",
+                services: "Xizmatlarimiz",
+                service1: ["Onlayn yozilish", "Bemorlar shifokorga internet orqali navbatga yozilishlari mumkin."],
+                service2: ["Jadval boshqaruvi", "Shifokorlar ish vaqtini va qabul jadvalini boshqarish imkoniyatiga ega."],
+                service3: ["Avtomatlashtirilgan qabul", "Qabul jarayoni tezlashadi va hujjatlar elektron shaklda yuritiladi."],
+                contact: "Aloqa",
+                contactDesc: "Savollar uchun biz bilan bog‘laning:"
+            },
+            ru: {
+                title: "Здравствуйте, это Clinick Booking System",
+                desc: "Clinick booking system — это система для онлайн-записи пациентов к врачу, управления расписанием и автоматизации процесса приема.",
+                nav: ["Главная", "О нас", "Услуги", "Контакты"],
+                about: "О нас",
+                aboutDesc: "Наша клиническая система — современное решение для медицинских учреждений...",
+                services: "Наши услуги",
+                service1: ["Онлайн запись", "Пациенты могут записаться к врачу через интернет."],
+                service2: ["Управление расписанием", "Врачи могут легко управлять своим графиком работы."],
+                service3: ["Автоматизированный приём", "Процесс приёма ускоряется, документы ведутся в электронном виде."],
+                contact: "Контакты",
+                contactDesc: "Для вопросов свяжитесь с нами:"
+            },
+            kr: {
+                title: "안녕하세요, 이것은 Clinick Booking System",
+                desc: "Clinick booking system — 환자가 온라인으로 의사에게 예약하고, 의사 일정을 관리하며, 접수 과정을 자동화하는 시스템입니다.",
+                nav: ["홈", "소개", "서비스", "연락처"],
+                about: "소개",
+                aboutDesc: "저희 클리닉 시스템은 의료 기관을 위한 현대적인 솔루션입니다...",
+                services: "서비스",
+                service1: ["온라인 예약", "환자들은 인터넷을 통해 의사에게 예약할 수 있습니다."],
+                service2: ["일정 관리", "의사들은 자신의 근무 시간과 일정을 쉽게 관리할 수 있습니다."],
+                service3: ["자동화된 접수", "접수 과정이 빨라지고 문서가 전자 형태로 관리됩니다."],
+                contact: "연락처",
+                contactDesc: "질문이 있으면 저희에게 연락하세요:"
+            }
+        };
+
+        langSelect.addEventListener("change", (e) => {
+            const val = e.target.value;
+            title.textContent = texts[val].title;
+            desc.textContent = texts[val].desc;
+
+            navHome.textContent = texts[val].nav[0];
+            navAbout.textContent = texts[val].nav[1];
+            navServices.textContent = texts[val].nav[2];
+            navContact.textContent = texts[val].nav[3];
+
+            sectionAbout.textContent = texts[val].about;
+            sectionAboutDesc.textContent = texts[val].aboutDesc;
+            sectionServices.textContent = texts[val].services;
+
+            service1.textContent = texts[val].service1[0];
+            service1Desc.textContent = texts[val].service1[1];
+            service2.textContent = texts[val].service2[0];
+            service2Desc.textContent = texts[val].service2[1];
+            service3.textContent = texts[val].service3[0];
+            service3Desc.textContent = texts[val].service3[1];
+
+            sectionContact.textContent = texts[val].contact;
+            sectionContactDesc.textContent = texts[val].contactDesc;
+        });
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,52 @@
+[
+    {
+        "name": "Dr. Akmal Raxmatov",
+        "spec": "Terapevt",
+        "image": "https://images.pexels.com/photos/3279197/pexels-photo-3279197.jpeg"
+    },
+    {
+        "name": "Dr. Dilshod Karimov",
+        "spec": "Stomatolog",
+        "image": "https://images.pexels.com/photos/3279197/pexels-photo-3279197.jpeg"
+    },
+    {
+        "name": "Dr. Saida Usmonova",
+        "spec": "Pediatr",
+        "image": "https://images.pexels.com/photos/3279197/pexels-photo-3279197.jpeg"
+    },
+    {
+        "name": "Dr. Javlonbek Sodiqov",
+        "spec": "Travmatolog",
+        "image": "https://images.pexels.com/photos/3279197/pexels-photo-3279197.jpeg"
+    },
+    {
+        "name": "Dr. Malika Xolmatova",
+        "spec": "Ginekolog",
+        "image": "https://images.pexels.com/photos/3279197/pexels-photo-3279197.jpeg"
+    },
+    {
+        "name": "Dr. Farrux Abduqodirov",
+        "spec": "Kardiolog",
+        "image": "https://images.pexels.com/photos/3279197/pexels-photo-3279197.jpeg"
+    },
+    {
+        "name": "Dr. Nigora Mahmudova",
+        "spec": "Dermatolog",
+        "image": "https://images.pexels.com/photos/3279197/pexels-photo-3279197.jpeg"
+    },
+    {
+        "name": "Dr. Sardorbek Rasulov",
+        "spec": "Nevrolog",
+        "image": "https://images.pexels.com/photos/3279197/pexels-photo-3279197.jpeg"
+    },
+    {
+        "name": "Dr. Ulugbek Tursunov",
+        "spec": "Oftalmolog",
+        "image": "https://images.pexels.com/photos/3279197/pexels-photo-3279197.jpeg"
+    },
+    {
+        "name": "Dr. Nilufar Karimova",
+        "spec": "Endokrinolog",
+        "image": "https://images.pexels.com/photos/3279197/pexels-photo-3279197.jpeg"
+    }
+]

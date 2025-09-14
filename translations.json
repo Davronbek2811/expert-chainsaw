@@ -1,0 +1,54 @@
+{
+    "uz": {
+        "welcome": "🔐 Klinikaga Xush kelibsiz",
+        "login": "Kirish",
+        "register": "Ro‘yxatdan o‘tish",
+        "google": "Google bilan kirish",
+        "forgot": "Parolni unutdingizmi?",
+        "doctorTitle": "👨‍⚕️ Doktorlar ro‘yxati",
+        "logout": "Chiqish",
+        "date": "Sana",
+        "time": "Vaqt",
+        "booked": "✅ Siz qabulga yozildingiz",
+        "myBookings": "📒 Sizning bronlaringiz"
+    },
+    "ru": {
+        "welcome": "🔐 Добро пожаловать в клинику",
+        "login": "Войти",
+        "register": "Регистрация",
+        "google": "Войти через Google",
+        "forgot": "Забыли пароль?",
+        "doctorTitle": "👨‍⚕️ Список докторов",
+        "logout": "Выйти",
+        "date": "Дата",
+        "time": "Время",
+        "booked": "✅ Вы записаны на приём",
+        "myBookings": "📒 Ваши брони"
+    },
+    "en": {
+        "welcome": "🔐 Welcome to the Clinic",
+        "login": "Login",
+        "register": "Register",
+        "google": "Login with Google",
+        "forgot": "Forgot password?",
+        "doctorTitle": "👨‍⚕️ Doctors List",
+        "logout": "Logout",
+        "date": "Date",
+        "time": "Time",
+        "booked": "✅ Your appointment is booked",
+        "myBookings": "📒 Your Bookings"
+    },
+    "kr": {
+        "welcome": "🔐 클리닉에 오신 것을 환영합니다",
+        "login": "로그인",
+        "register": "회원가입",
+        "google": "Google로 로그인",
+        "forgot": "비밀번호를 잊으셨나요?",
+        "doctorTitle": "👨‍⚕️ 의사 목록",
+        "logout": "로그아웃",
+        "date": "날짜",
+        "time": "시간",
+        "booked": "✅ 예약이 완료되었습니다",
+        "myBookings": "📒 예약 목록"
+    }
+}

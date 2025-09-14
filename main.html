@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Klinika Booking System Premium</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .custom-input {
+            background: #374151;
+            color: white;
+        }
+
+        .custom-input::placeholder {
+            color: #d1d5db;
+        }
+    </style>
+</head>
+
+<body class="bg-gradient-to-r from-gray-600 via-gray-700 to-gray-800 text-white min-h-screen flex flex-col">
+
+    <!-- Language Selector -->
+    <div class="flex justify-end p-4">
+        <select id="langSelect" class="px-3 py-2 rounded-lg bg-gray-700 text-white"></select>
+    </div>
+
+    <!-- Auth -->
+    <div id="authSection" class="glass p-8 rounded-xl shadow-lg w-96 mx-auto mt-10 space-y-4">
+        <h1 id="welcomeText" class="text-2xl font-bold text-center">🔐 Klinikaga Xush kelibsiz</h1>
+        <input id="name" type="text" placeholder="Ism" class="custom-input w-full p-2 rounded">
+        <input id="email" type="email" placeholder="Email" class="custom-input w-full p-2 rounded">
+        <input id="password" type="password" placeholder="Parol" class="custom-input w-full p-2 rounded">
+        <button id="loginBtn" class="w-full bg-green-600 py-2 rounded">Login</button>
+        <button id="registerBtn" class="w-full bg-blue-600 py-2 rounded">Register</button>
+        <button id="googleBtn" class="w-full bg-red-600 py-2 rounded">Google bilan kirish</button>
+        <button id="forgotBtn" class="text-sm underline text-yellow-300">Parolni unutdingizmi?</button>
+    </div>
+
+    <!-- Doctors + Bookings -->
+    <div id="doctorSection" class="hidden flex gap-6 p-6">
+        <div class="w-2/3">
+            <div class="flex justify-between mb-4">
+                <h2 id="doctorTitle" class="text-xl font-bold">👨‍⚕️ Doktorlar ro‘yxati</h2>
+                <button id="logoutBtn" class="bg-red-600 px-3 py-1 rounded">Chiqish</button>
+            </div>
+            <div id="doctorList" class="grid grid-cols-2 gap-4"></div>
+        </div>
+        <div class="w-1/3 glass p-4 rounded-lg">
+            <h3 id="myBookingsTitle" class="font-bold mb-2">📒 Sizning bronlaringiz</h3>
+            <ul id="bookingList" class="space-y-2"></ul>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div id="modal" class="hidden fixed inset-0 bg-black bg-opacity-60 flex justify-center items-center">
+        <div class="glass p-6 rounded-lg w-80">
+            <p id="modalText" class="mb-4"></p>
+            <button id="closeModal" class="bg-purple-600 w-full py-2 rounded">OK</button>
+        </div>
+    </div>
+
+    <script>
+        let currentUser = null;
+        let currentLang = "uz";
+
+        const translations = {
+            "uz": {
+                welcome: "🔐 Klinikaga Xush kelibsiz",
+                login: "Login",
+                register: "Register",
+                google: "Google bilan kirish",
+                forgot: "Parolni unutdingizmi?",
+                doctorTitle: "👨‍⚕️ Doktorlar ro‘yxati",
+                logout: "Chiqish",
+                myBookings: "📒 Sizning bronlaringiz",
+                booked: "✅ Bron qilindi!",
+                namePlaceholder: "Ism",
+                emailPlaceholder: "Email",
+                passwordPlaceholder: "Parol",
+                enterEmail: "Iltimos, emailingizni kiriting:",
+                noEmail: "⚠️ Email kiritilmadi",
+                emailNotFound: "❌ Bunday email ro‘yxatda yo‘q",
+                fillAll: "⚠️ Barcha maydonlarni to‘ldiring",
+                emailTaken: "⚠️ Bu email band",
+                regSuccess: "✅ Ro‘yxatdan o‘tdingiz! Endi login qilishingiz mumkin",
+                wrongEmailPass: "❌ Email yoki parol noto‘g‘ri",
+                selectDateTime: "⚠️ Sana va vaqtni tanlang!"
+            },
+            "ru": {
+                welcome: "🔐 Добро пожаловать в клинику",
+                login: "Войти",
+                register: "Регистрация",
+                google: "Войти через Google",
+                forgot: "Забыли пароль?",
+                doctorTitle: "👨‍⚕️ Список врачей",
+                logout: "Выйти",
+                myBookings: "📒 Ваши бронирования",
+                booked: "✅ Бронирование успешно!",
+                namePlaceholder: "Имя",
+                emailPlaceholder: "Email",
+                passwordPlaceholder: "Пароль",
+                enterEmail: "Пожалуйста, введите ваш email:",
+                noEmail: "⚠️ Email не введен",
+                emailNotFound: "❌ Такой email не найден",
+                fillAll: "⚠️ Заполните все поля",
+                emailTaken: "⚠️ Этот email уже занят",
+                regSuccess: "✅ Вы успешно зарегистрированы! Теперь можно войти",
+                wrongEmailPass: "❌ Неверный email или пароль",
+                selectDateTime: "⚠️ Выберите дату и время!"
+            },
+            "ko": {
+                welcome: "🔐 클리닉에 오신 것을 환영합니다",
+                login: "로그인",
+                register: "회원가입",
+                google: "구글로 로그인",
+                forgot: "비밀번호를 잊으셨나요?",
+                doctorTitle: "👨‍⚕️ 의사 목록",
+                logout: "로그아웃",
+                myBookings: "📒 예약 내역",
+                booked: "✅ 예약 완료!",
+                namePlaceholder: "이름",
+                emailPlaceholder: "이메일",
+                passwordPlaceholder: "비밀번호",
+                enterEmail: "이메일을 입력해주세요:",
+                noEmail: "⚠️ 이메일이 입력되지 않았습니다",
+                emailNotFound: "❌ 해당 이메일이 없습니다",
+                fillAll: "⚠️ 모든 항목을 입력해주세요",
+                emailTaken: "⚠️ 이 이메일은 이미 사용 중입니다",
+                regSuccess: "✅ 회원가입 완료! 이제 로그인 하세요",
+                wrongEmailPass: "❌ 이메일 또는 비밀번호가 틀렸습니다",
+                selectDateTime: "⚠️ 날짜와 시간을 선택하세요!"
+            }
+        };
+
+        const doctors = [
+            { name: "Dr. Akmal Raxmatov", spec: "Terapevt", image: "https://images.pexels.com/photos/3279197/pexels-photo-3279197.jpeg" },
+            { name: "Dr. Dilshod Karimov", spec: "Stomatolog", image: "https://images.pexels.com/photos/3279197/pexels-photo-3279197.jpeg" },
+            { name: "Dr. Saida Usmonova", spec: "Pediatr", image: "https://images.pexels.com/photos/3279197/pexels-photo-3279197.jpeg" },
+            { name: "Dr. Javlonbek Sodiqov", spec: "Travmatolog", image: "https://images.pexels.com/photos/3279197/pexels-photo-3279197.jpeg" },
+            { name: "Dr. Malika Xolmatova", spec: "Ginekolog", image: "https://images.pexels.com/photos/3279197/pexels-photo-3279197.jpeg" },
+            { name: "Dr. Farrux Abduqodirov", spec: "Kardiolog", image: "https://images.pexels.com/photos/3279197/pexels-photo-3279197.jpeg" },
+            { name: "Dr. Nigora Mahmudova", spec: "Dermatolog", image: "https://images.pexels.com/photos/3279197/pexels-photo-3279197.jpeg" },
+            { name: "Dr. Sardorbek Rasulov", spec: "Nevrolog", image: "https://images.pexels.com/photos/3279197/pexels-photo-3279197.jpeg" },
+            { name: "Dr. Ulugbek Tursunov", spec: "Oftalmolog", image: "https://images.pexels.com/photos/3279197/pexels-photo-3279197.jpeg" },
+            { name: "Dr. Nilufar Karimova", spec: "Endokrinolog", image: "https://images.pexels.com/photos/3279197/pexels-photo-3279197.jpeg" }
+        ];
+
+        // Elements
+        const authSection = document.getElementById("authSection");
+        const doctorSection = document.getElementById("doctorSection");
+        const welcomeText = document.getElementById("welcomeText");
+        const loginBtn = document.getElementById("loginBtn");
+        const registerBtn = document.getElementById("registerBtn");
+        const logoutBtn = document.getElementById("logoutBtn");
+        const doctorList = document.getElementById("doctorList");
+        const bookingList = document.getElementById("bookingList");
+        const modal = document.getElementById("modal");
+        const modalText = document.getElementById("modalText");
+        const closeModal = document.getElementById("closeModal");
+        const forgotBtn = document.getElementById("forgotBtn");
+
+        const nameInput = document.getElementById("name");
+        const emailInput = document.getElementById("email");
+        const passwordInput = document.getElementById("password");
+        const langSelect = document.getElementById("langSelect");
+
+        // Populate languages
+        Object.keys(translations).forEach(l => {
+            let opt = document.createElement("option");
+            opt.value = l;
+            opt.textContent = l.toUpperCase();
+            langSelect.appendChild(opt);
+        });
+        langSelect.onchange = () => updateLang(langSelect.value);
+
+        function updateLang(l) {
+            currentLang = l;
+            let t = translations[l];
+            welcomeText.textContent = t.welcome;
+            loginBtn.textContent = t.login;
+            registerBtn.textContent = t.register;
+            logoutBtn.textContent = t.logout;
+            nameInput.placeholder = t.namePlaceholder;
+            emailInput.placeholder = t.emailPlaceholder;
+            passwordInput.placeholder = t.passwordPlaceholder;
+            forgotBtn.textContent = t.forgot;
+            document.getElementById("doctorTitle").textContent = t.doctorTitle;
+            document.getElementById("myBookingsTitle").textContent = t.myBookings;
+        }
+
+        function showModal(msg) { modalText.textContent = msg; modal.classList.remove("hidden"); }
+        closeModal.onclick = () => modal.classList.add("hidden");
+
+        function loadUsers() { return JSON.parse(localStorage.getItem("users")) || []; }
+        function saveUsers(users) { localStorage.setItem("users", JSON.stringify(users)); }
+        function loadBookings() { return (JSON.parse(localStorage.getItem("bookings")) || []).filter(b => b.email === currentUser.email); }
+        function saveBooking(booking) { let all = JSON.parse(localStorage.getItem("bookings")) || []; all.push(booking); localStorage.setItem("bookings", JSON.stringify(all)); }
+
+        function renderBookings() {
+            bookingList.innerHTML = "";
+            loadBookings().forEach(b => {
+                let li = document.createElement("li");
+                li.textContent = `${b.doctor} - ${b.date} ${b.time}`;
+                bookingList.appendChild(li);
+            });
+        }
+
+        function renderDoctors() {
+            doctorList.innerHTML = "";
+            doctors.forEach(doc => {
+                let card = document.createElement("div");
+                card.className = "glass p-4 rounded shadow";
+                card.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <img src="${doc.image}" class="w-16 h-16 rounded-full">
+                        <div>
+                            <h4 class="font-bold">${doc.name}</h4>
+                            <p class="text-sm">${doc.spec}</p>
+                        </div>
+                    </div>
+                    <label>📅:
+                        <input type="date" class="custom-input w-full p-1 rounded mt-1 text-black bg-white">
+                    </label>
+                    <label>⏰:
+                        <input type="time" class="custom-input w-full p-1 rounded mt-1 text-black bg-white">
+                    </label>
+                    <button class="bookBtn bg-purple-600 mt-2 w-full py-1 rounded">${translations[currentLang].booked}</button>
+                `;
+                card.querySelector(".bookBtn").onclick = () => {
+                    let date = card.querySelector("input[type=date]").value;
+                    let time = card.querySelector("input[type=time]").value;
+                    if (!date || !time) return showModal(translations[currentLang].selectDateTime);
+                    saveBooking({ doctor: doc.name, spec: doc.spec, date, time, email: currentUser.email });
+                    renderBookings();
+                    showModal(translations[currentLang].booked);
+                };
+                doctorList.appendChild(card);
+            });
+        }
+
+        registerBtn.onclick = () => {
+            let t = translations[currentLang];
+            let name = nameInput.value;
+            let email = emailInput.value;
+            let pass = passwordInput.value;
+            if (!name || !email || !pass) return showModal(t.fillAll);
+            let users = loadUsers();
+            if (users.find(u => u.email === email)) return showModal(t.emailTaken);
+            users.push({ name, email, password: pass });
+            saveUsers(users);
+            showModal(t.regSuccess);
+            nameInput.value = emailInput.value = passwordInput.value = "";
+        };
+
+        loginBtn.onclick = () => {
+            let t = translations[currentLang];
+            let email = emailInput.value;
+            let pass = passwordInput.value;
+            let users = loadUsers();
+            let u = users.find(x => x.email === email && x.password === pass);
+            if (!u) return showModal(t.wrongEmailPass);
+            currentUser = u;
+            localStorage.setItem("currentUser", JSON.stringify(u));
+            authSection.classList.add("hidden");
+            doctorSection.classList.remove("hidden");
+            renderDoctors();
+            renderBookings();
+            showModal(`✅ ${currentUser.name}, ${t.welcome}`);
+        };
+
+        logoutBtn.onclick = () => {
+            currentUser = null;
+            localStorage.removeItem("currentUser");
+            authSection.classList.remove("hidden");
+            doctorSection.classList.add("hidden");
+        };
+
+        forgotBtn.onclick = () => {
+            let t = translations[currentLang];
+            let email = prompt(t.enterEmail);
+            if (!email) return showModal(t.noEmail);
+            let users = loadUsers();
+            let user = users.find(u => u.email === email);
+            if (!user) return showModal(t.emailNotFound);
+            showModal(`✅ ${user.password}`);
+        };
+
+        window.onload = () => {
+            let saved = JSON.parse(localStorage.getItem("currentUser"));
+            if (saved) {
+                currentUser = saved;
+                authSection.classList.add("hidden");
+                doctorSection.classList.remove("hidden");
+                renderDoctors();
+                renderBookings();
+            }
+            updateLang(currentLang);
+        };
+    </script>
+</body>
+</html>
